@@ -144,7 +144,7 @@ export function LoginForm() {
             type={mode === 'admin' ? 'text' : 'email'}
             required
             autoComplete={mode === 'admin' ? 'username' : 'email'}
-            placeholder={mode === 'admin' ? 'Krishna' : 'e.g. ram@company.com'}
+            placeholder={mode === 'admin' ? 'Enter your username' : 'e.g. ram@company.com'}
             value={identifier}
             onChange={(e) => setIdentifier(e.target.value)}
             disabled={loading}
