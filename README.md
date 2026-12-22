@@ -59,7 +59,7 @@ src/
    ```
    Copy the output `ADMIN_PASSWORD_HASH=...` into `.env.local`.
 
-4. Configure `MONGODB_URI`, `MONGODB_DB_NAME`, `SESSION_SECRET`, and the event dates in `.env.local`.
+4. Configure `MONGODB_URI`, `MONGODB_DB_NAME`, and `SESSION_SECRET` in `.env.local`. Set the event dates in `.env.local` to customize the schedule. Blank dates use the app's defaults for the current year.
 
 5. Run the development server:
    ```bash
