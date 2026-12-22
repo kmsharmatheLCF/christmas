@@ -8,4 +8,8 @@ if (!password || password.length < 8) {
 }
 
 const hash = await bcrypt.hash(password, 12);
-console.log('\nADMIN_PASSWORD_HASH=' + hash + '\n');
+const escaped = hash.replace(/\$/g, '\\$');
+console.log('\nFor Netlify UI (no escaping needed):');
+console.log('ADMIN_PASSWORD_HASH=' + hash);
+console.log('\nFor local .env.local (escape $ so Next.js does not expand it):');
+console.log('ADMIN_PASSWORD_HASH=' + escaped + '\n');

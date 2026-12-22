@@ -13,6 +13,7 @@ export type EventStatus =
 export interface SessionPayload {
   userId: string;
   name: string;
+  email?: string;
   role: UserRole;
 }
 
@@ -35,6 +36,7 @@ export interface PublicEventStatus {
 export interface ParticipantDTO {
   id: string;
   name: string;
+  email: string;
   isRegistered: boolean;
   hasRevealed: boolean;
   revealedAt: string | null;

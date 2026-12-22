@@ -246,6 +246,7 @@ export function AdminDashboard({ initialData }: AdminDashboardProps) {
                 <thead>
                   <tr className="border-b border-white/10 text-[10px] uppercase tracking-[0.16em] text-[#e2c58c]">
                     <th className="py-2.5 pr-3">Name</th>
+                    <th className="py-2.5 pr-3">Email</th>
                     <th className="py-2.5 pr-3">Revealed</th>
                     <th className="py-2.5">Registered</th>
                   </tr>
@@ -254,6 +255,7 @@ export function AdminDashboard({ initialData }: AdminDashboardProps) {
                   {participants.map((p) => (
                     <tr key={p.id}>
                       <td className="py-3 pr-3 font-medium">{p.name}</td>
+                      <td className="py-3 pr-3 text-[#a7afbd]">{p.email || '—'}</td>
                       <td className="py-3 pr-3">
                         {p.hasRevealed ? (
                           <span className="text-emerald-300">Yes</span>

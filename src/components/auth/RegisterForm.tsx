@@ -22,6 +22,7 @@ interface RegisterFormProps {
 export function RegisterForm({ eventStatus }: RegisterFormProps) {
   const router = useRouter();
   const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -47,7 +48,7 @@ export function RegisterForm({ eventStatus }: RegisterFormProps) {
       const res = await fetch('/api/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, password, confirmPassword }),
+        body: JSON.stringify({ name, email, password, confirmPassword }),
       });
 
       const data = await res.json();
@@ -156,9 +157,29 @@ export function RegisterForm({ eventStatus }: RegisterFormProps) {
             type="text"
             required
             autoComplete="name"
-            placeholder="e.g. Ram"
+            placeholder="e.g. Ram Sharma"
             value={name}
             onChange={(e) => setName(e.target.value)}
+            disabled={loading || !isRegistrationOpen || !!success}
+            className="w-full border border-white/15 bg-[#061123] px-4 py-3 text-sm text-[#f7f5f0] placeholder:text-[#6e7b8f] focus:border-[#e2c58c] focus:outline-none disabled:opacity-50"
+          />
+        </div>
+
+        <div>
+          <label
+            htmlFor="reg-email"
+            className="mb-1.5 block text-[10px] uppercase tracking-[0.18em] text-[#e2c58c]"
+          >
+            Email Address
+          </label>
+          <input
+            id="reg-email"
+            type="email"
+            required
+            autoComplete="email"
+            placeholder="e.g. ram@company.com"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
             disabled={loading || !isRegistrationOpen || !!success}
             className="w-full border border-white/15 bg-[#061123] px-4 py-3 text-sm text-[#f7f5f0] placeholder:text-[#6e7b8f] focus:border-[#e2c58c] focus:outline-none disabled:opacity-50"
           />

@@ -49,7 +49,7 @@ export async function getParticipantSantaStatus(userId: string): Promise<SantaSt
     recipientName = assignment?.receiverId?.name ?? null;
   }
 
-  let message = 'Your Secret Santa match will be available on 24 December.';
+  let message = 'Your Secret Santa match reveal date is pending. Check back once announced!';
   if (user.hasRevealed && recipientName) {
     message = `You have already revealed your Secret Santa recipient.`;
   } else if (state.canReveal) {
@@ -57,7 +57,7 @@ export async function getParticipantSantaStatus(userId: string): Promise<SantaSt
   } else if (!event.assignmentsGenerated && state.registrationStatus === 'closed') {
     message = 'Registration is closed. Waiting for the organizer to generate Secret Santa matches.';
   } else if (state.registrationStatus === 'open') {
-    message = 'Registration is currently open. Secret Santa matches will be revealed on 24 December.';
+    message = 'Registration is currently open. The Secret Santa reveal date is pending announcement.';
   }
 
   return {
@@ -103,7 +103,7 @@ export async function revealSecretSantaForUser(userId: string): Promise<{
 
   if (!state.canReveal && !user.hasRevealed) {
     throw new SecretSantaError(
-      'The Secret Santa reveal has not started yet. Please return on 24 December.',
+      'The Secret Santa reveal date is pending. Please wait for the organizer to start the reveal.',
       403
     );
   }
@@ -279,7 +279,7 @@ export async function getAdminOverview(): Promise<AdminOverviewDTO> {
 
   const [participants, assignments] = await Promise.all([
     User.find({ isRegistered: true })
-      .select('name isRegistered hasRevealed revealedAt createdAt')
+      .select('name email isRegistered hasRevealed revealedAt createdAt')
       .sort({ createdAt: 1 })
       .lean(),
     event.assignmentsGenerated
@@ -315,6 +315,7 @@ export async function getAdminOverview(): Promise<AdminOverviewDTO> {
     participants: participants.map((p) => ({
       id: p._id.toString(),
       name: p.name,
+      email: p.email ?? '',
       isRegistered: p.isRegistered,
       hasRevealed: p.hasRevealed,
       revealedAt: p.revealedAt ? p.revealedAt.toISOString() : null,

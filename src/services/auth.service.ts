@@ -2,7 +2,7 @@ import { connectToDatabase } from '@/lib/mongodb';
 import { verifyPassword } from '@/lib/auth';
 import { getEnvConfig } from '@/lib/env';
 import { User } from '@/models/User';
-import { normalizeName } from '@/utils/validation';
+import { normalizeEmail } from '@/utils/validation';
 import type { SessionPayload } from '@/types';
 
 export class AuthError extends Error {
@@ -15,25 +15,26 @@ export class AuthError extends Error {
 }
 
 export async function authenticateParticipant(
-  rawName: string,
+  rawEmail: string,
   password: string
 ): Promise<SessionPayload> {
   await connectToDatabase();
-  const normalized = normalizeName(rawName);
+  const email = normalizeEmail(rawEmail);
 
-  const user = await User.findOne({ normalizedName: normalized }).select('+passwordHash');
+  const user = await User.findOne({ email }).select('+passwordHash');
   if (!user || !user.passwordHash) {
-    throw new AuthError('Invalid name or password. Please check your credentials.', 401);
+    throw new AuthError('Invalid email or password. Please check your credentials.', 401);
   }
 
   const isValid = await verifyPassword(password, user.passwordHash);
   if (!isValid) {
-    throw new AuthError('Invalid name or password. Please check your credentials.', 401);
+    throw new AuthError('Invalid email or password. Please check your credentials.', 401);
   }
 
   return {
     userId: user._id.toString(),
     name: user.name,
+    email: user.email,
     role: 'participant',
   };
 }

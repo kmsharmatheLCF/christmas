@@ -75,7 +75,7 @@ export function WonderlandHome({ session, initialEventStatus }: WonderlandHomePr
   const regStatus = eventStatus?.registrationStatus ?? 'upcoming';
   const badgeLabel =
     eventStatus?.canReveal
-      ? 'REVEAL IS LIVE — 24 DECEMBER'
+      ? 'REVEAL IS LIVE — NOW OPEN'
       : regStatus === 'open'
         ? 'REGISTRATION OPEN — 22 TO 25 DECEMBER'
         : regStatus === 'closed'
@@ -182,7 +182,7 @@ export function WonderlandHome({ session, initialEventStatus }: WonderlandHomePr
             </div>
             <div className="border border-white/10 bg-[#0a192e]/80 p-6">
               <div className="mb-2 text-[10px] tracking-[0.22em] text-[#e2c58c]">STEP 03</div>
-              <h3 className="font-serif text-2xl text-[#f7f5f0]">Reveal on 24 Dec</h3>
+              <h3 className="font-serif text-2xl text-[#f7f5f0]">Reveal Date Pending</h3>
               <p className="mt-2 text-xs leading-relaxed text-[#a7afbd]">
                 Sign in to your festive dashboard and tap the gift box to reveal the colleague you will surprise this Christmas!
               </p>
@@ -252,7 +252,7 @@ export function WonderlandHome({ session, initialEventStatus }: WonderlandHomePr
             <h2>
               Christmas is <em>coming.</em>
             </h2>
-            <p>Registration from 22–25 December · Secret Santa Reveal on 24 December.</p>
+            <p>Registration from 22–25 December · Secret Santa Reveal on 26 December.</p>
             <Countdown />
             <div className="count-note">
               <Bell size={14} /> DECEMBER 25 — SAVE A LITTLE WONDER FOR US

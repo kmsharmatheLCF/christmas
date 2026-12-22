@@ -256,7 +256,7 @@ export function SantaDashboard({ userName, initialStatus }: SantaDashboardProps)
               <div className="mx-auto mb-5 inline-flex h-16 w-16 items-center justify-center rounded-full border border-[#e2c58c]/35 bg-[#103a37]/60 text-[#e2c58c]">
                 <CalendarClock size={28} />
               </div>
-              <div className="eyebrow gold mb-2">SECRET SANTA REVEAL — 24 DECEMBER</div>
+              <div className="eyebrow gold mb-2">SECRET SANTA REVEAL — PENDING</div>
               <h2 className="font-serif text-3xl text-[#f7f5f0] md:text-4xl">
                 The sleigh is on its <em>way.</em>
               </h2>
@@ -264,15 +264,11 @@ export function SantaDashboard({ userName, initialStatus }: SantaDashboardProps)
                 {status.message}
               </p>
 
-              <div className="mt-4">
-                <Countdown targetIso={status.revealStart} />
-              </div>
-
               <button
                 disabled
-                className="mt-4 inline-flex cursor-not-allowed items-center gap-2 border border-white/15 bg-white/5 px-6 py-3.5 text-[11px] uppercase tracking-[0.16em] text-[#8c98ab]"
+                className="mt-6 inline-flex cursor-not-allowed items-center gap-2 border border-white/15 bg-white/5 px-6 py-3.5 text-[11px] uppercase tracking-[0.16em] text-[#8c98ab]"
               >
-                <Lock size={14} /> Reveal Unlocks on 24 December
+                <Lock size={14} /> Reveal Date Pending
               </button>
             </motion.div>
           )}

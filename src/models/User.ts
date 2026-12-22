@@ -3,6 +3,7 @@ import mongoose, { Schema, type Document, type Model } from 'mongoose';
 export interface IUser extends Document {
   _id: mongoose.Types.ObjectId;
   name: string;
+  email: string;
   normalizedName: string;
   passwordHash: string;
   isRegistered: boolean;
@@ -21,10 +22,17 @@ const UserSchema = new Schema<IUser>(
       minlength: 2,
       maxlength: 80,
     },
-    normalizedName: {
+    email: {
       type: String,
       required: true,
       unique: true,
+      lowercase: true,
+      trim: true,
+      index: true,
+    },
+    normalizedName: {
+      type: String,
+      required: true,
       lowercase: true,
       trim: true,
       index: true,

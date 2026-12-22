@@ -29,8 +29,8 @@ export function computeEventState(event: IEvent, now: Date = new Date()): Comput
 
   const canRegister = registrationStatus === 'open';
 
-  const revealTimeReached = event.manualRevealStarted || nowMs >= revealStartMs;
-  const revealWindowEnded = nowMs > revealEndMs && !event.manualRevealStarted;
+  const revealTimeReached = event.manualRevealStarted;
+  const revealWindowEnded = false;
   const canReveal = event.assignmentsGenerated && revealTimeReached && !revealWindowEnded;
 
   let eventStatus: EventStatus;

@@ -27,7 +27,7 @@ export function LoginForm() {
       const payload =
         mode === 'admin'
           ? { username: identifier, password }
-          : { name: identifier, password };
+          : { email: identifier, password };
 
       const res = await fetch(endpoint, {
         method: 'POST',
@@ -82,7 +82,7 @@ export function LoginForm() {
         <p className="mt-2 text-xs text-[#a7afbd]">
           {mode === 'admin'
             ? 'Manage registrations, generate assignments, and start the reveal.'
-            : 'Log in with your registered name and password to reveal your Secret Santa match.'}
+            : 'Log in with your registered email and password to reveal your Secret Santa match.'}
         </p>
       </div>
 
@@ -137,14 +137,14 @@ export function LoginForm() {
             htmlFor="login-id"
             className="mb-1.5 block text-[10px] uppercase tracking-[0.18em] text-[#e2c58c]"
           >
-            {mode === 'admin' ? 'Admin Username' : 'Registered Full Name'}
+            {mode === 'admin' ? 'Admin Username' : 'Email Address'}
           </label>
           <input
             id="login-id"
-            type="text"
+            type={mode === 'admin' ? 'text' : 'email'}
             required
-            autoComplete="username"
-            placeholder={mode === 'admin' ? 'admin' : 'e.g. Ram'}
+            autoComplete={mode === 'admin' ? 'username' : 'email'}
+            placeholder={mode === 'admin' ? 'Krishna' : 'e.g. ram@company.com'}
             value={identifier}
             onChange={(e) => setIdentifier(e.target.value)}
             disabled={loading}

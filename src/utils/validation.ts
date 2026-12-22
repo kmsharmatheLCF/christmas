@@ -4,6 +4,10 @@ export function normalizeName(raw: string): string {
   return raw.trim().replace(/\s+/g, ' ').toLowerCase();
 }
 
+export function normalizeEmail(raw: string): string {
+  return raw.trim().toLowerCase();
+}
+
 export function sanitizeDisplayName(raw: string): string {
   return raw.trim().replace(/\s+/g, ' ');
 }
@@ -15,7 +19,16 @@ export const registerSchema = z
       .trim()
       .min(2, 'Full name must be at least 2 characters.')
       .max(80, 'Full name must be 80 characters or fewer.')
-      .regex(/^[a-zA-Z\s.'-]+$/, 'Name can only contain letters, spaces, dots, hyphens, and apostrophes.'),
+      .regex(
+        /^[a-zA-Z\s.'-]+$/,
+        'Name can only contain letters, spaces, dots, hyphens, and apostrophes.'
+      ),
+    email: z
+      .string()
+      .trim()
+      .toLowerCase()
+      .email('Please enter a valid email address.')
+      .max(120, 'Email address must be 120 characters or fewer.'),
     password: z
       .string()
       .min(6, 'Password must be at least 6 characters.')
@@ -28,11 +41,12 @@ export const registerSchema = z
   });
 
 export const loginSchema = z.object({
-  name: z
+  email: z
     .string()
     .trim()
-    .min(1, 'Please enter your registered name.')
-    .max(80, 'Name is too long.'),
+    .toLowerCase()
+    .email('Please enter a valid email address.')
+    .max(120, 'Email address is too long.'),
   password: z
     .string()
     .min(1, 'Please enter your password.')

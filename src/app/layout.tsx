@@ -6,7 +6,7 @@ import './globals.css';
 export const metadata: Metadata = {
   title: 'Christmas Wonderland — Company Secret Santa Game',
   description:
-    'Register from 22 to 25 December and reveal your randomly assigned Christmas Secret Santa gift recipient on 24 December.',
+    'Register from 22 to 25 December. Secret Santa reveal date is pending announcement.',
 };
 
 export const viewport: Viewport = {

@@ -30,7 +30,11 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: firstError }, { status: 400 });
     }
 
-    const sessionPayload = await registerParticipant(parsed.data.name, parsed.data.password);
+    const sessionPayload = await registerParticipant(
+      parsed.data.name,
+      parsed.data.email,
+      parsed.data.password
+    );
     await setSessionCookie(sessionPayload);
 
     return NextResponse.json(
@@ -39,6 +43,7 @@ export async function POST(request: Request) {
         user: {
           id: sessionPayload.userId,
           name: sessionPayload.name,
+          email: sessionPayload.email,
           role: sessionPayload.role,
         },
       },
